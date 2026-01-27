@@ -9,7 +9,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
+    <section className="min-h-screen flex flex-col pt-26 md:pt-0 justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
@@ -145,9 +145,9 @@ export function HeroSection() {
       {/* Scroll indicator */}
       <button
         onClick={scrollToProjects}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+        className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
       >
-        <span className="text-sm font-mono">Scroll to explore</span>
+        <span className="text-sm font-mono uppercase tracking-wider">Scroll to explore</span>
         <ArrowDown className="w-5 h-5 animate-bounce" />
       </button>
     </section>
