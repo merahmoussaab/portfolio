@@ -9,7 +9,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="min-h-screen flex flex-col pt-26 md:pt-0 justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
+    <section className="min-h-screen flex flex-col pt-22 md:pt-0 justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />

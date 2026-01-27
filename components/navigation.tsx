@@ -64,10 +64,14 @@ export function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden absolute right-6 cursor-pointer"
+            className="md:hidden absolute right-6 top-1/2 -translate-y-1/2 cursor-pointer w-5 h-12 pt-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {isMobileMenuOpen ? (
+              <X className="w-8 h-8" />
+            ) : (
+              <Menu className="w-8 h-8" />
+            )}
           </Button>
         </div>
       </nav>
