@@ -146,7 +146,7 @@ export function HeroSection() {
         onClick={scrollToProjects}
         className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
       >
-        <span className="text-sm font-mono uppercase tracking-wider">Scroll to explore</span>
+        <span className="text-sm font-mono uppercase tracking-wider">Scroll to explore Projects</span>
         <ArrowDown className="w-5 h-5 animate-bounce" />
       </button>
     </section>
