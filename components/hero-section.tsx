@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Linkedin, Mail, ArrowDown } from "lucide-react"
+import { Github, Linkedin, Mail, ArrowDown, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 
@@ -216,6 +216,12 @@ export function HeroSection() {
               <Button size="lg" variant="outline" className="gap-2 border-border bg-transparent hover:bg-primary hover:bg-blue-100 cursor-pointer">
                 <Linkedin className="w-4 h-4" />
                 LinkedIn
+              </Button>
+            </a>
+            <a href="/resume.pdf" target="_blank">
+              <Button size="lg" variant="outline" className="gap-2 border-border bg-transparent hover:bg-primary hover:bg-blue-100 cursor-pointer">
+                <FileText className="w-4 h-4" />
+                Resume
               </Button>
             </a>
           </div>
