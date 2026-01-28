@@ -2,17 +2,178 @@
 
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useState, useEffect } from "react"
+
+import { useRef } from "react"
 
 export function HeroSection() {
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let animationFrameId: number
+    let particles: Particle[] = []
+
+    // Tech stack for the nodes
+    const words = [
+      "React", "Next.js", "TypeScript", "Node.js", "Python", "Go", "Rust",
+      "Linux", "OS", "OWASP", "AWS", "Security", "Encryption",
+      "Zero Trust", "TCP/IP", "DNS", "HTTP", "REST", "API", "SQL"
+    ]
+
+    const resize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+      initParticles()
+    }
+
+    class Particle {
+      x: number
+      y: number
+      vx: number
+      vy: number
+      text?: string
+      color: string
+
+      constructor(w: number, h: number, text?: string, isLeftParticle?: boolean) {
+        // 80% of particles on right side, 20% scattered across left/middle
+        if (isLeftParticle) {
+          this.x = Math.random() * (w / 2) // Left half only
+        } else {
+          this.x = Math.random() * (w / 2) + (w / 2) // Right side
+        }
+        this.y = Math.random() * h
+        this.vx = (Math.random() - 0.5) * 0.5 // Slow movement
+        this.vy = (Math.random() - 0.5) * 0.5
+        this.text = text
+        // Randomly assign colors based on theme vars (simulated here with hex for canvas)
+        const colors = ["#22c55e", "#3b82f6", "#ef4444", "#eab308", "#a855f7"] // tailwind colors
+        this.color = colors[Math.floor(Math.random() * colors.length)]
+      }
+
+      update(w: number, h: number) {
+        this.x += this.vx
+        this.y += this.vy
+
+        // Bounce off edges (considering the right-side constraint for x)
+        // We bounce off the exact middle (w/2) and the right edge (w)
+        if (this.x < w / 2 || this.x > w) this.vx *= -1
+        if (this.y < 0 || this.y > h) this.vy *= -1
+      }
+
+      draw(context: CanvasRenderingContext2D) {
+        context.beginPath()
+        context.arc(this.x, this.y, 2, 0, Math.PI * 2)
+        context.fillStyle = this.color
+        context.globalAlpha = 1 // Increased from 0.5
+        context.fill()
+
+        if (this.text) {
+          context.font = "bold 14px 'JetBrains Mono', monospace" // Increased size and weight
+          context.fillStyle = this.text === "Security" || this.text === "Encryption" ? "#ef4444" : this.color // Highlight specific words
+          context.globalAlpha = 1 // Increased from 0.8
+          context.fillText(this.text, this.x + 10, this.y + 5)
+        }
+      }
+    }
+
+    const initParticles = () => {
+      particles = []
+
+      const isMobile = window.innerWidth < 768
+
+      if (isMobile) {
+        // Mobile: fewer particles, no text, spread across screen
+        const particleCount = 15
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle(canvas.width, canvas.height, undefined, false))
+        }
+        return
+      }
+
+      const particleCount = Math.min(Math.floor(window.innerWidth / 15), 60)
+      const leftParticleCount = Math.floor(particleCount * 0.2) // 20% on left
+
+      for (let i = 0; i < particleCount; i++) {
+        const isLeftParticle = i < leftParticleCount
+        // Left particles: first 3 get subtle words, rest are just dots
+        // Right particles: get the main tech labels
+        let text: string | undefined
+        if (isLeftParticle) {
+          text = undefined // No words on left - just bubbles, don't interrupt reader
+        } else {
+          const rightIndex = i - leftParticleCount
+          // Skip the last 2 words to keep rightmost area clean
+          text = rightIndex < words.length - 2 ? words[rightIndex] : undefined
+        }
+        particles.push(new Particle(canvas.width, canvas.height, text, isLeftParticle))
+      }
+    }
+
+    const drawLines = () => {
+      ctx.lineWidth = 0.5 // Keep thin but distinct
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x
+          const dy = particles[i].y - particles[j].y
+          const distance = Math.sqrt(dx * dx + dy * dy)
+
+          if (distance < 150) {
+            ctx.beginPath()
+            ctx.moveTo(particles[i].x, particles[i].y)
+            ctx.lineTo(particles[j].x, particles[j].y)
+            // Use gradient or brighter color for lines
+            ctx.strokeStyle = `rgba(148, 163, 184, ${0.4 * (1 - distance / 150)})` // Brighter slate
+            ctx.stroke()
+          }
+        }
+      }
+    }
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      particles.forEach(p => {
+        p.update(canvas.width, canvas.height)
+        p.draw(ctx)
+      })
+
+      drawLines()
+      animationFrameId = requestAnimationFrame(animate)
+    }
+
+    window.addEventListener('resize', resize)
+    resize()
+    animate()
+
+    return () => {
+      window.removeEventListener('resize', resize)
+      cancelAnimationFrame(animationFrameId)
+    }
+  }, [])
+
   return (
     <section className="min-h-screen flex flex-col pt-22 md:pt-0 justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+      {/* Network Animation Background */}
+      <div className="absolute inset-0 z-0 bg-background">
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full opacity-90"
+        />
+
+        {/* Gradient Mask for Smooth Transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none" />
+      </div>
 
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
         {/* Left side - Text content */}
