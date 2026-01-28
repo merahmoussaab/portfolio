@@ -7,7 +7,6 @@ export function HeroSection() {
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
   }
-
   return (
     <section className="min-h-screen flex flex-col pt-22 md:pt-0 justify-center px-6 md:px-12 lg:px-24 relative overflow-hidden">
       {/* Background decorative elements */}
