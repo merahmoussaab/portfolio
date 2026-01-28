@@ -17,7 +17,10 @@ export function HeroSection() {
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
         {/* Left side - Text content */}
         <div className="flex-1 max-w-2xl">
-
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-block w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-green-300 font-mono text-sm">Available for opportunities</span>
+          </div>
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 text-balance">
             <span className="text-foreground">Hi, I'm </span>
