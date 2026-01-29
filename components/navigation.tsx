@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -58,47 +59,76 @@ export function Navigation() {
             >
               Resume
             </Button>
+            <ThemeToggle />
           </div>
 
           {/* Mobile menu button */}
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden absolute right-6 top-1/2 -translate-y-1/2 cursor-pointer w-5 h-12 pt-2"
+            className="md:hidden absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer w-12 h-12 flex items-center justify-center rounded-full hover:bg-muted/50"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
-              <X className="w-8 h-8" />
+              <X className="w-7 h-7" />
             ) : (
-              <Menu className="w-8 h-8" />
+              <Menu className="w-7 h-7" />
             )}
           </Button>
         </div>
       </nav>
 
       {/* Mobile menu */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg md:hidden pt-20">
-          <div className="flex flex-col items-center gap-8 p-8">
-            {navLinks.map((link) => (
+      <div
+        className={`fixed inset-0 z-40 bg-background/40 backdrop-blur-md md:hidden transition-all duration-500 ${isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      >
+        <div
+          className={`absolute top-0 right-0 h-full w-[280px] bg-background border-l border-border shadow-2xl transition-transform duration-500 ease-in-out p-8 flex flex-col items-center gap-8 pt-24 ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+            }`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex flex-col items-center gap-6 w-full">
+            {navLinks.map((link, index) => (
               <button
                 key={link.label}
                 onClick={() => scrollToSection(link.href)}
-                className="text-2xl text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
+                className="text-xl text-foreground hover:text-primary transition-all font-medium cursor-pointer w-full text-center py-2 rounded-lg hover:bg-muted/50"
+                style={{
+                  transitionDelay: `${index * 50}ms`,
+                  opacity: isMobileMenuOpen ? 1 : 0,
+                  transform: isMobileMenuOpen ? "translateY(0)" : "translateY(20px)"
+                }}
               >
                 {link.label}
               </button>
             ))}
+          </div>
+
+          <div
+            className="mt-auto flex flex-col items-center gap-6 w-full pt-8 border-t border-border"
+            style={{
+              transitionDelay: "300ms",
+              opacity: isMobileMenuOpen ? 1 : 0,
+              transform: isMobileMenuOpen ? "translateY(0)" : "translateY(20px)"
+            }}
+          >
+            <div className="flex items-center justify-between w-full px-4">
+              <span className="text-sm font-medium text-muted-foreground">Appearance</span>
+              <ThemeToggle />
+            </div>
+
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 mt-4 cursor-pointer"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-lg shadow-primary/20"
               onClick={() => window.open("/resume.pdf", "_blank")}
             >
               Resume
             </Button>
           </div>
         </div>
-      )}
+      </div>
     </>
   )
 }
