@@ -4,7 +4,7 @@ const education = {
   degree: "Bachelor of Science in Computer Science",
   university: "ESST - Ecole Supérieure des Sciences et de la Technologie",
   location: "Algiers, Algeria",
-  duration: "2024 - 2026 (Expected)",
+  duration: "2023 - 2026 (Expected)",
   /*gpa: "11/20",*/
   relevantCourses: [
     "Data Structures & Algorithms",
@@ -21,7 +21,9 @@ const education = {
     "Mathematics",
   ],
 
+
 };
+
 
 const achievements = [
   /*{
