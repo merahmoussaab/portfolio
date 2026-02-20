@@ -24,8 +24,7 @@ const skillCategories = [
   {
     name: "Frameworks",
     skills: [
-      { name: "React", level: 85, color: "bg-primary" },
-      { name: "Node.js", level: 65, color: "bg-accent" },
+      { name: "React - js library", level: 85, color: "bg-primary" },
       { name: "Next.js", level: 20, color: "bg-secondary" },
       { name: "Flask", level: 20, color: "bg-primary" },
     ],
