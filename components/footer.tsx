@@ -8,7 +8,7 @@ export function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center">
 
         <p className="text-sm text-muted-foreground">
-          {currentYear} Hammouche Mohamed. All rights reserved.
+          {currentYear} Merah Moussaab. All rights reserved.
         </p>
       </div>
     </footer>

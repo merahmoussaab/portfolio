@@ -50,14 +50,9 @@ const achievements = [
 
 const certifications = [
   {
-    name: "Cyber Security Basics",
-    issuer: "Coursera",
-    date: "2025",
-  },
-  {
     name: "Full Stack Web Development",
     issuer: "Devshroom & Open Minds Clubs + Coursera",
-    date: "2025",
+    date: "2023",
   },
   {
     name: "Introduction to UI/UX Design",
@@ -158,11 +153,11 @@ export function EducationSection() {
         {/* Certifications */}
         <div className="mt-12">
           <h3 className="text-xl font-bold mb-6 text-center">Certifications</h3>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="bg-card rounded-xl p-5 border border-border hover:border-secondary/50 transition-all duration-300 text-center"
+                className="bg-card rounded-xl p-5 border border-border hover:border-secondary/50 transition-all duration-300 text-center w-full sm:w-[280px]"
               >
                 <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <Award className="w-6 h-6 text-secondary" />

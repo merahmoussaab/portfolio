@@ -52,13 +52,6 @@ export function Navigation() {
                 {link.label}
               </button>
             ))}
-            <Button
-              size="sm"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
-              onClick={() => window.open("/resume.pdf", "_blank")}
-            >
-              Resume
-            </Button>
             <ThemeToggle />
           </div>
 
@@ -119,13 +112,6 @@ export function Navigation() {
               <ThemeToggle />
             </div>
 
-            <Button
-              size="lg"
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-lg shadow-primary/20"
-              onClick={() => window.open("/resume.pdf", "_blank")}
-            >
-              Resume
-            </Button>
           </div>
         </div>
       </div>

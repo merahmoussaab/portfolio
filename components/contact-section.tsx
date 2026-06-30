@@ -1,11 +1,10 @@
 "use client"
 
-import { Mail, Github, Linkedin, Twitter, MapPin, Send } from "lucide-react"
+import { Mail, Github, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const socialLinks = [
-  { icon: Github, label: "GitHub", href: "https://github.com/hammouche-mohamed", username: "@hammouche-mohamed" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/mohamed-hammouche", username: "in/mohamed-hammouche" },
+  { icon: Github, label: "GitHub", href: "https://github.com/merahmoussaab", username: "@merahmoussaab" },
 ]
 
 export function ContactSection() {
@@ -30,10 +29,10 @@ export function ContactSection() {
 
         {/* Email CTA */}
         <div className="mb-12">
-          <a href="mailto:mohamed.contact23@gmail.com" target="_blank" rel="noopener noreferrer">
+          <a href="mailto:merahmoussaab7@gmail.com" target="_blank" rel="noopener noreferrer">
             <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-lg px-8 py-6 cursor-pointer">
               <Mail className="w-5 h-5" />
-              mohamed.contact23@gmail.com
+              merahmoussaab7@gmail.com
             </Button>
           </a>
         </div>

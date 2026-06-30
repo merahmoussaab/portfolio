@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Linkedin, Mail, ArrowDown, FileText } from "lucide-react"
+import { Github, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 
@@ -25,9 +25,9 @@ export function HeroSection() {
 
     // Tech stack for the nodes
     const words = [
-      "React", "Next.js", "TypeScript", "Node.js", "Python", "Go", "Rust",
-      "Linux", "OS", "OWASP", "AWS", "Security", "Encryption",
-      "Zero Trust", "TCP/IP", "DNS", "HTTP", "REST", "API", "SQL"
+      "React", "Next.js", "TypeScript", "Node.js", "Python", "Docker",
+      "Tailwind", "MongoDB", "PostgreSQL", "REST", "API", "SQL",
+      "UI/UX", "E-commerce", "Design", "Vercel", "Auth"
     ]
 
     const resize = () => {
@@ -178,50 +178,30 @@ export function HeroSection() {
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
         {/* Left side - Text content */}
         <div className="flex-1 max-w-2xl">
-          <div className="flex items-center gap-3 mb-6 border border-blue-40 px-4 py-2 rounded-full w-fit">
-            <span className="inline-block w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-green-300 font-mono text-sm">
-              Available for opportunities
-            </span>
-          </div>
-
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 text-balance">
             <span className="text-foreground">Hi, I'm </span>
-            <span className="text-primary">Hammouche Mohamed</span>
+            <span className="text-primary">Merah Moussaab</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground mb-4 font-medium">
-            Computer Science Student
+            Developer
           </p>
 
           <p className="text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
-            Passionate about building innovative solutions across web development,
-            cybersecurity, and systems programming, with a strong interest in creative and practical technologies.
+            Passionate about turning ideas into polished digital products and building modern web experiences that feel simple, fast, and useful.
           </p>
 
           <div className="flex flex-wrap gap-4 mb-12">
-            <a href="mailto:mohamed.contact23@gmail.com" target="_blank">
+            <a href="mailto:merahmoussaab7@gmail.com" target="_blank" className="hidden lg:inline-flex">
               <Button size="lg" className="bg-primary text-primary-foreground gap-2 cursor-pointer hover:bg-primary/90 transition-colors">
                 <Mail className="w-4 h-4" />
                 Get in Touch
               </Button>
             </a>
-            <a href="https://github.com/hammouche-mohamed" target="_blank">
+            <a href="https://github.com/merahmoussaab" target="_blank">
               <Button size="lg" variant="outline" className="gap-2 border-border bg-transparent hover:bg-primary hover:bg-blue-100 cursor-pointer">
                 <Github className="w-4 h-4" />
-                GitHub
-              </Button>
-            </a>
-            <a href="https://www.linkedin.com/in/mohamed-hammouche" target="_blank">
-              <Button size="lg" variant="outline" className="gap-2 border-border bg-transparent hover:bg-primary hover:bg-blue-100 cursor-pointer">
-                <Linkedin className="w-4 h-4" />
-                LinkedIn
-              </Button>
-            </a>
-            <a href="/resume.pdf" target="_blank">
-              <Button size="lg" variant="outline" className="gap-2 border-border bg-transparent hover:bg-primary hover:bg-blue-100 cursor-pointer">
-                <FileText className="w-4 h-4" />
-                Resume
+                merahmoussaab
               </Button>
             </a>
           </div>
@@ -247,7 +227,7 @@ export function HeroSection() {
               <div className="w-3 h-3 rounded-full bg-red-500" />
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-2 text-xs text-muted-foreground font-mono">hammouche.dev</span>
+              <span className="ml-2 text-xs text-muted-foreground font-mono">merah.dev</span>
             </div>
 
             {/* Terminal content */}
@@ -262,13 +242,13 @@ export function HeroSection() {
                 <div>
                   <span className="text-foreground">name</span>
                   <span className="text-muted-foreground">: </span>
-                  <span className="text-green-400">{'"Hammouche Mohamed"'}</span>
+                  <span className="text-green-400">{'"Merah Moussaab"'}</span>
                   <span className="text-muted-foreground">,</span>
                 </div>
                 <div>
                   <span className="text-foreground">role</span>
                   <span className="text-muted-foreground">: </span>
-                  <span className="text-green-400">{'"CS/CyS Student"'}</span>
+                  <span className="text-green-400">{'"Developer"'}</span>
                   <span className="text-muted-foreground">,</span>
                 </div>
                 <div>
@@ -280,11 +260,11 @@ export function HeroSection() {
                   <span className="text-muted-foreground">,</span>
                 </div>
                 <div className="pl-4">
-                  <span className="text-green-400">{'"CS/CyS"'}</span>
+                  <span className="text-green-400">{'"E-commerce"'}</span>
                   <span className="text-muted-foreground">,</span>
                 </div>
                 <div className="pl-4">
-                  <span className="text-green-400">{'"Systems"'}</span>
+                  <span className="text-green-400">{'"UI/UX"'}</span>
                 </div>
                 <div>
                   <span className="text-muted-foreground">],</span>
@@ -310,14 +290,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <button
-        onClick={scrollToProjects}
-        className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-      >
-        <span className="text-sm font-mono uppercase tracking-wider">Scroll to explore Projects</span>
-        <ArrowDown className="w-5 h-5 animate-bounce" />
-      </button>
     </section>
   )
 }

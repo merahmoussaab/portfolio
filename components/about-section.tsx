@@ -11,20 +11,20 @@ const interests = [
   },
   {
     icon: Shield,
-    title: "Cybersecurity",
-    description: "Gaining hands-on experience with labs and challenges to understand system and network security, vulnerabilities, and basic threat mitigation.",
+    title: "Product Thinking",
+    description: "Turning ideas into digital products with clear purpose, thoughtful execution, and a strong user focus.",
     color: "text-secondary",
   },
   {
     icon: Server,
-    title: "Systems Programming",
-    description: "Understanding low-level computing, operating systems, and network protocols for efficient software design.",
+    title: "E-commerce",
+    description: "Creating attractive storefronts and smooth shopping experiences for online businesses.",
     color: "text-accent",
   },
   {
     icon: Lightbulb,
     title: "Problem Solving",
-    description: "Tackling algorithmic challenges and competitive programming to sharpen analytical thinking skills.",
+    description: "Approaching challenges with curiosity, structure, and a practical mindset.",
     color: "text-chart-4",
   },
 ]
@@ -43,15 +43,10 @@ export function AboutSection() {
           {/* Description */}
           <div className="space-y-6">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I'm a Computer Science student with a deep curiosity for how things work
-              under the hood. My journey began with simple HTML pages and has evolved
-              into exploring complex distributed systems and machine learning models <br />
-              and self-driven cybersecurity projects.
+              I'm a developer with a deep curiosity for building useful things on the web. My journey began with simple interfaces and has evolved into creating polished digital products with a strong focus on clarity, usability, and impact.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Outside of coding, I contribute to open-source projects, participate in hackathons,
-              and stay up-to-date with the latest tech trends. I thrive in environments that encourage
-              continuous learning and problem-solving.
+              I enjoy turning ideas into practical experiences, especially in web development and e-commerce, and I stay motivated by solving real problems with clean, thoughtful design.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Currently seeking <span className="text-primary font-medium">internship opportunities</span> where

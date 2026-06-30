@@ -11,9 +11,9 @@ const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mo
 
 // Metadata
 export const metadata: Metadata = {
-  title: "Hammouche Mohamed - Portfolio",
+  title: "Merah Moussaab - Portfolio",
   description:
-    "Portfolio of Mohamed Hammouche, a Computer Science student showcasing projects in web development, cybersecurity, and systems programming.",
+    "Portfolio of Merah Moussaab, a developer showcasing web development and e-commerce projects.",
   generator: "Next.js Portfolio",
   icons: {
     icon: [
